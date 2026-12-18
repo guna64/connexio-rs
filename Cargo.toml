@@ -1,0 +1,44 @@
+[package]
+name = "connexio-rs"
+version = "0.6.0"
+edition = "2021"
+description = "Connexio — Pure Rust Native Project-based Terminal Manager (eframe/egui)"
+license = "MIT"
+
+[lib]
+name = "connexio_rs"
+path = "src/lib.rs"
+
+[[bin]]
+name = "connexio-rs"
+path = "src/main.rs"
+
+[dependencies]
+eframe = "0.31"
+egui = "0.31"
+vt100 = "0.15"
+portable-pty = "0.8"
+rfd = "0.15"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+dirs = "5"
+opener = "0.7"
+log = "0.4"
+env_logger = "0.11"
+sysinfo = { version = "0.32", default-features = false, features = ["system"] }
+uuid = { version = "1", features = ["v4"] }
+discord-rich-presence = "1"
+ssh2 = "0.9"
+keyring = { version = "3", features = ["windows-native"] }
+local-ip-address = "0.6"
+arboard = "3.7"
+png = "0.18"
+
+[profile.dev]
+incremental = true
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+opt-level = "s"
+strip = "symbols"
